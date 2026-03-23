@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties } from 'react';
+import { useThemeStore } from '../../store/theme';
 
 type StarLayerConfig = {
   count: number;
@@ -67,11 +68,13 @@ const LAYERS: StarLayerConfig[] = [
 
 const randomBetween = (min: number, max: number) => Math.random() * (max - min) + min;
 
-const createStars = (): StarDefinition[] => {
+const createStars = (density = 1): StarDefinition[] => {
   let starIndex = 0;
 
   return LAYERS.flatMap((layer, layerIndex) => {
-    return Array.from({ length: layer.count }).map(() => {
+    const effectiveCount = Math.max(12, Math.round(layer.count * density));
+
+    return Array.from({ length: effectiveCount }).map(() => {
       starIndex += 1;
 
       return {
@@ -94,7 +97,18 @@ const createStars = (): StarDefinition[] => {
 };
 
 export const StarfieldBackground = () => {
-  const stars = useMemo(() => createStars(), []);
+  const mode = useThemeStore((state) => state.mode);
+  const density = useMemo(() => {
+    if (typeof window === 'undefined') return 1;
+    const width = window.innerWidth;
+    if (width >= 1280) return 1;
+    if (width >= 992) return 0.9;
+    if (width >= 768) return 0.78;
+    if (width >= 560) return 0.65;
+    return 0.5;
+  }, []);
+  const stars = useMemo(() => createStars(density), [density]);
+  const glowChannel = mode === 'dark' ? '255, 255, 255' : '106, 138, 210';
 
   return (
     <div className="starfield pointer-events-none">
@@ -109,7 +123,7 @@ export const StarfieldBackground = () => {
           opacity: star.opacity,
           animationDuration: `${star.speed}s, ${star.blink}s`,
           animationDelay: `${star.delay}s, ${star.blinkDelay}s`,
-          boxShadow: `0 0 ${star.blur}px rgba(145, 188, 255, ${0.25 + star.layer * 0.12})`,
+          boxShadow: `0 0 ${star.blur}px rgba(${glowChannel}, ${0.2 + star.layer * 0.1})`,
           '--star-drift-x': `${star.driftX}px`,
           '--star-drift-y': `${star.driftY}px`
         };

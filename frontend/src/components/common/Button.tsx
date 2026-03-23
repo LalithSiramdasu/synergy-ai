@@ -12,7 +12,7 @@ export const Button = ({
 }: PropsWithChildren<ButtonProps>) => {
   const variantClass =
     variant === 'ghost'
-      ? 'border border-white/20 bg-white/5 text-slate-100 hover:bg-white/10'
+      ? 'btn-ghost'
       : 'btn-glow text-white';
 
   return (

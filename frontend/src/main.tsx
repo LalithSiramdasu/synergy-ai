@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import './styles/global.css';
+import { syncThemeFromStore } from './store/theme';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,6 +16,8 @@ const queryClient = new QueryClient({
     }
   }
 });
+
+syncThemeFromStore();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

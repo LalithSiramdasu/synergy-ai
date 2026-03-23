@@ -4,14 +4,127 @@
 
 :root {
   color-scheme: dark;
-  --bg-1: #050505;
-  --bg-2: #0c1124;
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-strong: rgba(255, 255, 255, 0.1);
-  --stroke: rgba(255, 255, 255, 0.12);
-  --brand: #7da4ff;
-  --brand-2: #8c7bff;
-  --text: #e5edff;
+  --text: #e6edff;
+  --text-muted: #9fb0d2;
+  --body-bg:
+    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.08), transparent 32%),
+    radial-gradient(circle at 84% 0%, rgba(255, 255, 255, 0.05), transparent 28%),
+    radial-gradient(circle at 65% 78%, rgba(255, 255, 255, 0.04), transparent 40%),
+    linear-gradient(170deg, #000203 0%, #02030a 55%, #010105 100%);
+  --site-shell-bg:
+    linear-gradient(165deg, rgba(3, 5, 12, 0.94), rgba(1, 1, 4, 0.82)),
+    rgba(0, 0, 0, 0.75);
+  --site-shell-border: rgba(255, 255, 255, 0.05);
+  --site-shell-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(136, 168, 255, 0.08);
+  --site-shell-highlight:
+    radial-gradient(circle at 26% 15%, rgba(255, 255, 255, 0.1), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(90, 140, 255, 0.07), transparent 60%);
+  --glass-panel-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --glass-panel-border: rgba(255, 255, 255, 0.12);
+  --glass-panel-shadow:
+    0 22px 70px rgba(0, 0, 0, 0.55),
+    0 18px 50px rgba(80, 134, 255, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(125, 164, 255, 0.12) inset;
+  --glass-panel-hover-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.6),
+    0 24px 60px rgba(90, 148, 255, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(125, 164, 255, 0.16) inset;
+  --glass-panel-highlight: linear-gradient(120deg, rgba(125, 164, 255, 0.16), transparent 42%);
+  --nav-bg: linear-gradient(110deg, rgba(3, 3, 13, 0.9), rgba(6, 9, 25, 0.7));
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --nav-shadow: 0 18px 65px rgba(0, 0, 0, 0.6);
+  --nav-link-hover: rgba(255, 255, 255, 0.08);
+  --nav-link-active: rgba(255, 255, 255, 0.16);
+  --nav-link-shadow: 0 0 0 1px rgba(129, 168, 255, 0.35);
+  --footer-bg: linear-gradient(120deg, rgba(5, 6, 15, 0.85), rgba(2, 3, 8, 0.85));
+  --footer-border: rgba(255, 255, 255, 0.12);
+  --footer-shadow: 0 14px 45px rgba(0, 0, 0, 0.5);
+  --hero-bg: linear-gradient(150deg, rgba(10, 14, 34, 0.9), rgba(4, 6, 18, 0.85));
+  --hero-border: rgba(255, 255, 255, 0.12);
+  --hero-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --starfield-bg:
+    radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.06), transparent 45%),
+    radial-gradient(circle at 90% 8%, rgba(255, 255, 255, 0.04), transparent 44%),
+    #000108;
+  --star-wash-north: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  --star-wash-east: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 72%);
+  --star-core: rgba(255, 255, 255, 0.35);
+  --star-shadow-1: rgba(255, 255, 255, 0.25);
+  --star-shadow-2: rgba(255, 255, 255, 0.32);
+  --star-shadow-3: rgba(255, 255, 255, 0.45);
+  --btn-ghost-bg: rgba(255, 255, 255, 0.05);
+  --btn-ghost-border: rgba(255, 255, 255, 0.22);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.12);
+  --btn-ghost-text: #f8fbff;
+  --theme-toggle-bg: rgba(255, 255, 255, 0.08);
+  --theme-toggle-border: rgba(255, 255, 255, 0.25);
+  --theme-toggle-track: rgba(2, 6, 23, 0.6);
+  --theme-toggle-thumb: linear-gradient(135deg, #7da4ff, #63e0ff);
+  --theme-toggle-icon: rgba(255, 255, 255, 0.8);
+  --logo-orb: linear-gradient(110deg, #7da4ff, #63e0ff);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --text: #0b1220;
+  --text-muted: #4f5d79;
+  --body-bg:
+    radial-gradient(circle at 10% 15%, rgba(152, 186, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 5%, rgba(120, 178, 255, 0.25), transparent 40%),
+    linear-gradient(180deg, #ffffff 0%, #eef4ff 60%, #d7e3ff 100%);
+  --site-shell-bg:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(239, 244, 255, 0.9)),
+    rgba(255, 255, 255, 0.8);
+  --site-shell-border: rgba(15, 23, 42, 0.08);
+  --site-shell-shadow: 0 35px 80px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  --site-shell-highlight:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9), transparent 55%),
+    radial-gradient(circle at 80% 0%, rgba(168, 191, 255, 0.35), transparent 52%);
+  --glass-panel-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 255, 0.95));
+  --glass-panel-border: rgba(15, 23, 42, 0.08);
+  --glass-panel-shadow:
+    0 22px 45px rgba(40, 73, 140, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(205, 215, 255, 0.45) inset;
+  --glass-panel-hover-shadow:
+    0 30px 55px rgba(40, 73, 140, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 0 0 1px rgba(168, 188, 255, 0.45) inset;
+  --glass-panel-highlight: linear-gradient(120deg, rgba(255, 255, 255, 0.8), transparent 45%);
+  --nav-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.85), rgba(233, 241, 255, 0.9));
+  --nav-border: rgba(17, 24, 39, 0.12);
+  --nav-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  --nav-link-hover: rgba(77, 101, 171, 0.12);
+  --nav-link-active: rgba(84, 112, 255, 0.22);
+  --nav-link-shadow: 0 0 0 1px rgba(78, 108, 210, 0.25);
+  --footer-bg: linear-gradient(120deg, rgba(255, 255, 255, 0.92), rgba(228, 236, 255, 0.9));
+  --footer-border: rgba(15, 23, 42, 0.08);
+  --footer-shadow: 0 12px 35px rgba(17, 30, 66, 0.18);
+  --hero-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(234, 240, 255, 0.92));
+  --hero-border: rgba(15, 23, 42, 0.08);
+  --hero-shadow: 0 28px 70px rgba(49, 73, 128, 0.18);
+  --starfield-bg:
+    radial-gradient(circle at 15% 10%, rgba(143, 175, 255, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 5%, rgba(138, 196, 255, 0.3), transparent 50%),
+    #edf3ff;
+  --star-wash-north: radial-gradient(circle, rgba(148, 182, 255, 0.45) 0%, transparent 70%);
+  --star-wash-east: radial-gradient(circle, rgba(120, 178, 255, 0.38) 0%, transparent 72%);
+  --star-core: rgba(108, 140, 221, 0.45);
+  --star-shadow-1: rgba(73, 108, 204, 0.25);
+  --star-shadow-2: rgba(73, 108, 204, 0.35);
+  --star-shadow-3: rgba(60, 98, 210, 0.45);
+  --btn-ghost-bg: rgba(255, 255, 255, 0.92);
+  --btn-ghost-border: rgba(15, 23, 42, 0.16);
+  --btn-ghost-hover: rgba(255, 255, 255, 1);
+  --btn-ghost-text: #0e1a30;
+  --theme-toggle-bg: rgba(255, 255, 255, 0.92);
+  --theme-toggle-border: rgba(15, 23, 42, 0.15);
+  --theme-toggle-track: rgba(210, 221, 255, 0.9);
+  --theme-toggle-thumb: linear-gradient(135deg, #5c7bff, #69d5ff);
+  --theme-toggle-icon: rgba(34, 52, 92, 0.8);
+  --logo-orb: linear-gradient(130deg, #5678ff, #69d7ff);
 }
 
 html,
@@ -30,15 +143,42 @@ body {
     -apple-system,
     'Segoe UI',
     sans-serif;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(88, 130, 255, 0.2), transparent 42%),
-    radial-gradient(circle at 82% 10%, rgba(55, 160, 255, 0.15), transparent 38%),
-    radial-gradient(circle at 70% 78%, rgba(32, 102, 255, 0.12), transparent 36%),
-    linear-gradient(160deg, #01030c 0%, #02081a 45%, #01020b 100%);
+  background: var(--body-bg);
   background-attachment: fixed;
   color: var(--text);
   position: relative;
   overflow-x: hidden;
+  transition:
+    background 0.6s ease,
+    color 0.4s ease;
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.5vw, 3.5rem);
+  border-radius: 36px;
+  border: 1px solid var(--site-shell-border);
+  background: var(--site-shell-bg);
+  box-shadow: var(--site-shell-shadow);
+  backdrop-filter: blur(28px) saturate(140%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 2.75rem);
+  min-height: calc(100vh - clamp(2.5rem, 6vw, 4.5rem));
+}
+
+.site-shell::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--site-shell-highlight);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .starfield {
@@ -46,10 +186,7 @@ body {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(94, 142, 255, 0.18), transparent 45%),
-    radial-gradient(circle at 90% 8%, rgba(44, 92, 203, 0.18), transparent 40%),
-    rgba(1, 3, 12, 0.9);
+  background: var(--starfield-bg);
   backdrop-filter: saturate(120%);
 }
 
@@ -66,19 +203,19 @@ body {
 .starfield__wash--north {
   top: -20vw;
   left: -12vw;
-  background: radial-gradient(circle, rgba(128, 174, 255, 0.7) 0%, transparent 70%);
+  background: var(--star-wash-north);
 }
 
 .starfield__wash--east {
   top: -8vw;
   right: -18vw;
-  background: radial-gradient(circle, rgba(65, 139, 255, 0.65) 0%, transparent 72%);
+  background: var(--star-wash-east);
 }
 
 .star {
   position: absolute;
   border-radius: 999px;
-  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.95), rgba(173, 205, 255, 0.5) 55%, transparent 70%);
+  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.95), var(--star-core) 55%, transparent 70%);
   animation-name: starFloat, starBlink;
   animation-iteration-count: infinite, infinite;
   animation-timing-function: linear, ease-in-out;
@@ -87,15 +224,15 @@ body {
 }
 
 .star--layer-1 {
-  filter: drop-shadow(0 0 5px rgba(105, 138, 255, 0.25));
+  filter: drop-shadow(0 0 4px var(--star-shadow-1));
 }
 
 .star--layer-2 {
-  filter: drop-shadow(0 0 10px rgba(133, 172, 255, 0.35));
+  filter: drop-shadow(0 0 10px var(--star-shadow-2));
 }
 
 .star--layer-3 {
-  filter: drop-shadow(0 0 16px rgba(176, 212, 255, 0.55));
+  filter: drop-shadow(0 0 18px var(--star-shadow-3));
 }
 
 @keyframes starFloat {
@@ -140,16 +277,199 @@ body {
   background: transparent;
 }
 
+.nav-shell {
+  border-radius: 32px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+  backdrop-filter: blur(26px) saturate(140%);
+}
+
+.nav-inner {
+  width: 100%;
+}
+
+.nav-brand {
+  color: var(--text);
+}
+
+.nav-controls {
+  gap: 0.75rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.logo-orb {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--logo-orb);
+  box-shadow: 0 0 0 6px rgba(125, 164, 255, 0.1);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition:
+    color 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--nav-link-hover);
+}
+
+.nav-link--active {
+  color: var(--text);
+  background: var(--nav-link-active);
+  box-shadow: var(--nav-link-shadow);
+}
+
+@media (max-width: 900px) {
+  .site-shell {
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border-radius: 32px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 1px rgba(136, 168, 255, 0.08);
+  }
+
+  .nav-shell {
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .site-shell {
+    padding: clamp(0.95rem, 4vw, 2rem);
+    gap: 1.75rem;
+  }
+
+  .nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    flex: 1 1 calc(50% - 0.4rem);
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-panel {
+    padding: 1.5rem !important;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(14px) saturate(125%);
+    box-shadow:
+      0 18px 48px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px rgba(125, 164, 255, 0.1);
+  }
+
+  .footer-shell {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-shell {
+    padding: 0.85rem;
+    border-radius: 22px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .theme-toggle__track {
+    width: 38px;
+  }
+
+  .theme-toggle__label {
+    letter-spacing: 0.06em;
+  }
+}
+
+.footer-shell {
+  margin-top: auto;
+  border-radius: 20px;
+  border: 1px solid var(--footer-border);
+  background: var(--footer-bg);
+  box-shadow: var(--footer-shadow);
+  padding: 1rem 1.25rem;
+  color: var(--text-muted);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.hero-panel {
+  border-radius: 32px;
+  border: 1px solid var(--hero-border);
+  background: var(--hero-bg);
+  box-shadow: var(--hero-shadow);
+}
+
 .glass-panel {
   position: relative;
   border-radius: 18px;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 22px 70px rgba(0, 0, 0, 0.55),
-    0 18px 50px rgba(80, 134, 255, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 0 0 1px rgba(125, 164, 255, 0.12) inset;
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--glass-panel-border);
+  box-shadow: var(--glass-panel-shadow);
   backdrop-filter: blur(16px) saturate(120%);
   transform: translateZ(0);
   transition:
@@ -162,18 +482,14 @@ body {
   position: absolute;
   inset: 1px;
   border-radius: 16px;
-  background: linear-gradient(120deg, rgba(125, 164, 255, 0.16), transparent 42%);
+  background: var(--glass-panel-highlight);
   opacity: 0.8;
   pointer-events: none;
 }
 
 .glass-panel:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 26px 80px rgba(0, 0, 0, 0.6),
-    0 24px 60px rgba(90, 148, 255, 0.36),
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 0 0 1px rgba(125, 164, 255, 0.16) inset;
+  box-shadow: var(--glass-panel-hover-shadow);
 }
 
 .btn-base {
@@ -208,6 +524,76 @@ body {
     0 16px 36px rgba(109, 154, 255, 0.45),
     0 4px 0 rgba(255, 255, 255, 0.14) inset,
     0 -2px 0 rgba(0, 0, 0, 0.25) inset;
+}
+
+.btn-ghost {
+  border: 1px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-text);
+  transition:
+    color 0.2s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--btn-ghost-hover);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-toggle-border);
+  background: var(--theme-toggle-bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme-toggle__track {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--theme-toggle-track);
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--theme-toggle-icon);
+  font-size: 0.65rem;
+}
+
+.theme-toggle__icon {
+  pointer-events: none;
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--theme-toggle-thumb);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle--light .theme-toggle__thumb {
+  transform: translateX(20px);
+}
+
+.theme-toggle__label {
+  color: var(--text);
 }
 
 .loader-orb {
@@ -258,4 +644,39 @@ body {
     transform: translateY(-7px);
     opacity: 1;
   }
+}
+
+html[data-theme='light'] .text-white,
+html[data-theme='light'] .text-slate-100 {
+  color: #0d1828;
+}
+
+html[data-theme='light'] .text-slate-200 {
+  color: #1f2f4d;
+}
+
+html[data-theme='light'] .text-slate-300 {
+  color: #3c4d6b;
+}
+
+html[data-theme='light'] .text-slate-400 {
+  color: #556179;
+}
+
+html[data-theme='light'] .text-slate-500 {
+  color: #6d7891;
+}
+
+html[data-theme='light'] .text-brand-200,
+html[data-theme='light'] .text-indigo-200,
+html[data-theme='light'] .text-cyan-200 {
+  color: #2b4fb3;
+}
+
+html[data-theme='light'] .btn-glow {
+  box-shadow:
+    0 12px 32px rgba(96, 149, 255, 0.4),
+    0 2px 0 rgba(255, 255, 255, 0.4) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.15) inset;
+  color: #fff;
 }

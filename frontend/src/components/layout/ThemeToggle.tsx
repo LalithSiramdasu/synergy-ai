@@ -6,12 +6,22 @@ export const ThemeToggle = () => {
 
   return (
     <button
-      aria-label="Toggle theme"
-      onClick={toggleMode}
-      className="rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:bg-white/10"
       type="button"
+      aria-label="Toggle theme"
+      aria-pressed={mode === 'dark'}
+      onClick={toggleMode}
+      className={`theme-toggle ${mode === 'dark' ? 'theme-toggle--dark' : 'theme-toggle--light'}`}
     >
-      {mode === 'dark' ? '🌙 Dark' : '☀️ Light'}
+      <span className="theme-toggle__track" aria-hidden>
+        <span className="theme-toggle__icon theme-toggle__icon--moon" aria-hidden>
+          🌙
+        </span>
+        <span className="theme-toggle__icon theme-toggle__icon--sun" aria-hidden>
+          ☀️
+        </span>
+        <span className="theme-toggle__thumb" />
+      </span>
+      <span className="theme-toggle__label">{mode === 'dark' ? 'Night' : 'Day'}</span>
     </button>
   );
 };

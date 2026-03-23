@@ -40,60 +40,62 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="relative min-h-screen bg-transparent text-slate-100">
+    <div className="relative min-h-screen">
       <StarfieldBackground />
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar />
-        <Container>
-          <Suspense fallback={<LoadingShell />}>
-            <AnimatePresence mode="wait">
-              <Routes location={location} key={location.pathname}>
-                <Route
-                  path="/"
-                  element={
-                    <PageTransition>
-                      <HomePage />
-                    </PageTransition>
-                  }
-                />
-                <Route
-                  path="/predict"
-                  element={
-                    <PageTransition>
-                      <PredictPage />
-                    </PageTransition>
-                  }
-                />
-                <Route
-                  path="/explain"
-                  element={
-                    <PageTransition>
-                      <ExplainPage />
-                    </PageTransition>
-                  }
-                />
-                <Route
-                  path="/batch"
-                  element={
-                    <PageTransition>
-                      <BatchPage />
-                    </PageTransition>
-                  }
-                />
-                <Route
-                  path="/global"
-                  element={
-                    <PageTransition>
-                      <GlobalPage />
-                    </PageTransition>
-                  }
-                />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </AnimatePresence>
-          </Suspense>
-        </Container>
-        <Footer />
+      <div className="relative z-10 flex min-h-screen flex-col px-3 py-6 sm:px-6">
+        <div className="site-shell flex flex-1 flex-col">
+          <Navbar />
+          <Container>
+            <Suspense fallback={<LoadingShell />}>
+              <AnimatePresence mode="wait">
+                <Routes location={location} key={location.pathname}>
+                  <Route
+                    path="/"
+                    element={
+                      <PageTransition>
+                        <HomePage />
+                      </PageTransition>
+                    }
+                  />
+                  <Route
+                    path="/predict"
+                    element={
+                      <PageTransition>
+                        <PredictPage />
+                      </PageTransition>
+                    }
+                  />
+                  <Route
+                    path="/explain"
+                    element={
+                      <PageTransition>
+                        <ExplainPage />
+                      </PageTransition>
+                    }
+                  />
+                  <Route
+                    path="/batch"
+                    element={
+                      <PageTransition>
+                        <BatchPage />
+                      </PageTransition>
+                    }
+                  />
+                  <Route
+                    path="/global"
+                    element={
+                      <PageTransition>
+                        <GlobalPage />
+                      </PageTransition>
+                    }
+                  />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </AnimatePresence>
+            </Suspense>
+          </Container>
+          <Footer />
+        </div>
       </div>
     </div>
   );

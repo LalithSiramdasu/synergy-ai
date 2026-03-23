@@ -11,7 +11,7 @@ export const HeroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/60 px-6 py-16 shadow-glow md:px-10">
+    <section className="hero-panel glass-panel relative overflow-hidden px-6 py-16 md:px-10">
       <Suspense
         fallback={
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-indigo-500/15" />
