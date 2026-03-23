@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-1: #050505;
+  --bg-2: #0c1124;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --brand: #7da4ff;
+  --brand-2: #8c7bff;
+  --text: #e5edff;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Satoshi',
+    'Inter',
+    'DM Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(120, 148, 255, 0.08), transparent 26%),
+    radial-gradient(circle at 82% 18%, rgba(90, 130, 255, 0.06), transparent 28%),
+    radial-gradient(circle at 70% 74%, rgba(52, 142, 255, 0.05), transparent 22%),
+    #000;
+  color: var(--text);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 120% at 10% 15%, rgba(255, 255, 255, 0.06), transparent 35%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+body::after {
+  background: radial-gradient(90% 90% at 80% 10%, rgba(125, 164, 255, 0.09), transparent 35%);
+  filter: blur(30px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-panel {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 22px 70px rgba(0, 0, 0, 0.55),
+    0 18px 50px rgba(80, 134, 255, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(125, 164, 255, 0.12) inset;
+  backdrop-filter: blur(16px) saturate(120%);
+  transform: translateZ(0);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(125, 164, 255, 0.16), transparent 42%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.glass-panel:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.6),
+    0 24px 60px rgba(90, 148, 255, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(125, 164, 255, 0.16) inset;
+}
+
+.btn-base {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-glow {
+  background: linear-gradient(110deg, #6b9bff 0%, #8c7bff 50%, #63e0ff 100%);
+  box-shadow:
+    0 12px 30px rgba(109, 154, 255, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.25) inset;
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: -120% 60% auto auto;
+  width: 45%;
+  aspect-ratio: 1;
+  transform: rotate(25deg);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, transparent 50%);
+  opacity: 0.5;
+  animation: sweep 2.6s ease-in-out infinite;
+}
+
+.btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 36px rgba(109, 154, 255, 0.45),
+    0 4px 0 rgba(255, 255, 255, 0.14) inset,
+    0 -2px 0 rgba(0, 0, 0, 0.25) inset;
+}
+
+.loader-orb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loader-orb span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #7da4ff, #63e0ff);
+  box-shadow: 0 0 14px rgba(125, 164, 255, 0.8);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.loader-orb span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.loader-orb span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-40%) rotate(20deg);
+    opacity: 0.2;
+  }
+  40% {
+    transform: translateX(120%) rotate(20deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(160%) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
