@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Container } from './components/layout/Container';
 import { Footer } from './components/layout/Footer';
+import { StarfieldBackground } from './components/layout/StarfieldBackground';
 import { Loader } from './components/common/Loader';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -39,58 +40,61 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-slate-100">
-      <Navbar />
-      <Container>
-        <Suspense fallback={<LoadingShell />}>
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route
-                path="/"
-                element={
-                  <PageTransition>
-                    <HomePage />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/predict"
-                element={
-                  <PageTransition>
-                    <PredictPage />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/explain"
-                element={
-                  <PageTransition>
-                    <ExplainPage />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/batch"
-                element={
-                  <PageTransition>
-                    <BatchPage />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/global"
-                element={
-                  <PageTransition>
-                    <GlobalPage />
-                  </PageTransition>
-                }
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </AnimatePresence>
-        </Suspense>
-      </Container>
-      <Footer />
+    <div className="relative min-h-screen bg-transparent text-slate-100">
+      <StarfieldBackground />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar />
+        <Container>
+          <Suspense fallback={<LoadingShell />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route
+                  path="/"
+                  element={
+                    <PageTransition>
+                      <HomePage />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/predict"
+                  element={
+                    <PageTransition>
+                      <PredictPage />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/explain"
+                  element={
+                    <PageTransition>
+                      <ExplainPage />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/batch"
+                  element={
+                    <PageTransition>
+                      <BatchPage />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/global"
+                  element={
+                    <PageTransition>
+                      <GlobalPage />
+                    </PageTransition>
+                  }
+                />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
+        </Container>
+        <Footer />
+      </div>
     </div>
   );
 }
